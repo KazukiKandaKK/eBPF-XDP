@@ -1,0 +1,18 @@
+services:
+  ebpf-dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.simple
+    container_name: rust-ebpf-xdp
+    privileged: true
+    network_mode: host
+    volumes:
+      - .:/app
+      - /lib/modules:/lib/modules:ro
+      - /usr/src:/usr/src:ro
+      - /sys/fs/bpf:/sys/fs/bpf:rw
+      - /sys/kernel/debug:/sys/kernel/debug:rw
+    working_dir: /app
+    command: /bin/bash
+    stdin_open: true
+    tty: true
